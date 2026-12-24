@@ -34,30 +34,45 @@
 }
 
 .title {
-  font-family: 'IBM Plex Mono', var(--font-mono, monospace);
-  font-weight: 700;
-  font-size: clamp(40px, 6vw, 72px);
-  color: #06223a;
+  font-family: var(--font-display, 'Fredoka'), 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: clamp(42px, 6vw, 74px);
+  /* Light face + dark halo, like the homepage headlines, so it reads over any
+     part of the sky. */
+  color: #fff;
   line-height: 1.05;
   margin-top: 1.1rem;
-  letter-spacing: -1.5px;
-  /* Bright halo so the dark title stays legible over both the cool upper sky
-     and the warm horizon of the 3D backdrops. */
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6), 0 2px 22px rgba(255, 255, 255, 0.85),
-    0 4px 30px rgba(255, 255, 255, 0.55);
+  letter-spacing: -0.5px;
+  text-shadow: 0 3px 20px rgba(8, 30, 60, 0.6), 0 1px 3px rgba(8, 30, 60, 0.5);
 }
 
-.subtitle {
-  margin-top: 1rem;
-  color: #0a2c47;
+.subtitle,
+.sectionSub {
+  color: #f3f9ff;
   font-size: 1.05rem;
   max-width: 580px;
-  margin-left: auto;
-  margin-right: auto;
+  margin: 1rem auto 0;
   line-height: 1.65;
-  font-weight: 600;
-  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.8), 0 1px 2px rgba(255, 255, 255, 0.9);
+  text-wrap: balance;
+  font-weight: 500;
+  /* Tight halo: this copy can land on the bright skyline. */
+  text-shadow: 0 0 4px rgba(8, 30, 60, 0.9), 0 1px 14px rgba(8, 30, 60, 0.95);
 }
+
+/* A titled block of cards further down the page. */
+.section { margin-bottom: 4rem; }
+
+.sectionTitle {
+  font-family: var(--font-display, 'Fredoka'), 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: clamp(27px, 3.3vw, 42px);
+  text-align: center;
+  color: #fff;
+  line-height: 1.1;
+  text-shadow: 0 3px 20px rgba(8, 30, 60, 0.6), 0 1px 3px rgba(8, 30, 60, 0.5);
+}
+
+.sectionSub { margin: 0.4rem auto 1.75rem; text-align: center; }
 
 /* Keyboard legend */
 .hint {
@@ -68,14 +83,14 @@
   gap: 0.75rem;
   font-family: var(--font-mono, monospace);
   font-size: 0.78rem;
-  color: #0d3a5c;
+  color: #0a2c47;
 }
 
 .hint span {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  background: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.82);
   padding: 0.25rem 0.6rem;
   border-radius: 999px;
 }
@@ -106,23 +121,24 @@
   .subtitle { font-size: 0.98rem; }
 }
 
-/* Footer-of-sky CTA */
+/* Closing call to action, on the same frosted glass as the cards. */
 .cta {
   max-width: 1100px;
   margin: 4rem auto 0;
   text-align: center;
-  background: rgba(255, 255, 255, 0.65);
-  border: 3px solid #0a2c47;
-  border-radius: 18px;
-  box-shadow: 8px 8px 0 rgba(10, 44, 71, 0.85);
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 24px;
+  box-shadow: 0 20px 50px rgba(10, 30, 60, 0.3);
   padding: 2.5rem 1.5rem;
-  backdrop-filter: blur(6px);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
-.cta h3 {
-  font-family: 'IBM Plex Mono', var(--font-mono, monospace);
-  font-size: 1.4rem;
-  font-weight: 700;
+.cta h2 {
+  font-family: var(--font-display, 'Fredoka'), 'Poppins', sans-serif;
+  font-size: 1.7rem;
+  font-weight: 600;
   color: #0a2c47;
 }
 
@@ -131,23 +147,4 @@
   margin: 0.5rem auto 1.25rem;
   max-width: 460px;
   line-height: 1.6;
-}
-
-.ctaBtn {
-  display: inline-block;
-  font-family: var(--font-mono, monospace);
-  font-weight: 700;
-  color: #fff;
-  background: var(--color-accent);
-  border: 2px solid #0a2c47;
-  padding: 0.7rem 1.4rem;
-  border-radius: 10px;
-  text-decoration: none;
-  box-shadow: 4px 4px 0 rgba(10, 44, 71, 0.85);
-  transition: transform 0.15s ease;
-}
-
-.ctaBtn:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 rgba(10, 44, 71, 0.85);
 }

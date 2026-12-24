@@ -1,9 +1,10 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Poppins, Libre_Baskerville, IBM_Plex_Mono, Fredoka } from 'next/font/google'
 import { Suspense } from 'react'
 import './globals.css'
 import { ThemeProvider } from '../components/ThemeProvider'
 import KatanaTransition from '@/components/KatanaTransition'
+import Navigation from '@/components/Navigation'
 import Analytics from '@/components/Analytics'
 
 const poppins = Poppins({ 
@@ -37,17 +38,21 @@ const fredoka = Fredoka({
 })
 //this is just to be able to meta data
 export const metadata: Metadata = {
-  title: 'Aamir Tinwala - Full-Stack Developer & Young Innovator',
-  description: 'Portfolio of Aamir Tinwala - 16-year-old Full-Stack Developer specializing in React, Next.js, and modern web technologies. Building the future one project at a time.',
-  keywords: ['Full-Stack Developer', 'React', 'Next.js', 'TypeScript', 'Web Development', 'Young Developer'],
+  title: 'Aamir Tinwala | Developer & IB Student',
+  description: 'Portfolio of Aamir Tinwala, a Grade 12 IB student building software, hardware and robots: FIRST Tech Challenge, a drone water rescue system, an 81% smaller surveillance codec, and more.',
+  keywords: ['Full-Stack Developer', 'React', 'Next.js', 'TypeScript', 'ESP32', 'FIRST Tech Challenge', 'Student Developer'],
   authors: [{ name: 'Aamir Tinwala' }],
   openGraph: {
-    title: 'Aamir Tinwala - Young Full-Stack Developer',
-    description: 'Building digital experiences with modern technologies at 16',
+    title: 'Aamir Tinwala | Developer & IB Student',
+    description: 'Software, hardware and robots built by a Grade 12 IB student.',
     type: 'website',
   },
-  // Add proper viewport meta tag
-  viewport: 'width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes',
+}
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
 }
 
 export default function RootLayout({
@@ -58,10 +63,10 @@ export default function RootLayout({
   return (
     // suppressHydrationWarning: the fonts-loaded script and theme toggling
     // mutate <html> classes before React hydrates.
-    <html lang="en" data-theme="light" suppressHydrationWarning className={`${poppins.variable} ${libreBaskerville.variable} ${ibmPlexMono.variable} ${fredoka.variable}`}>
+    // data-scroll-behavior lets Next jump to the top on navigation instead of
+    // smooth-scrolling the whole new page past the visitor.
+    <html lang="en" data-theme="light" data-scroll-behavior="smooth" suppressHydrationWarning className={`${poppins.variable} ${libreBaskerville.variable} ${ibmPlexMono.variable} ${fredoka.variable}`}>
       <head>
-        {/* Ensure proper viewport handling */}
-        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         {/* Add font-display swap for better loading */}
@@ -90,6 +95,7 @@ export default function RootLayout({
       <body className={poppins.className}>
         <div className="global-pcb-grid"></div>
         <ThemeProvider>
+          <Navigation />
           <KatanaTransition>
             {children}
           </KatanaTransition>

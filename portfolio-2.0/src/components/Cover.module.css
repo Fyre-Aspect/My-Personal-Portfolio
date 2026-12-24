@@ -1,0 +1,30 @@
+.photo {
+  object-fit: cover;
+}
+
+/* Typographic cover for entries without a photo. Same dusk palette as the sky
+   scenes, sized off the tile itself so one mark fits every tile shape. */
+.mark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  container-type: size;
+  /* Grid tiles set this so the mark sits clear of their caption. */
+  padding-bottom: var(--cover-caption, 0);
+  background:
+    radial-gradient(90% 80% at 50% 118%, rgba(255, 143, 33, 0.75), rgba(255, 143, 33, 0) 70%),
+    linear-gradient(180deg, #0b2a4d 0%, #1f5e8f 100%);
+}
+
+.mark span {
+  font-family: var(--font-display, 'Fredoka'), 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: min(18cqw, 50cqh);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: #fff;
+  text-shadow: 0 3px 20px rgba(8, 30, 60, 0.6);
+  white-space: nowrap;
+}

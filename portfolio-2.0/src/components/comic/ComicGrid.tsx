@@ -1,6 +1,9 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import type { CoverSource } from '../../data/cover';
+import type { TileShape } from '../../data/projects';
+import Cover from '../Cover';
 import styles from './ComicGrid.module.css';
 import { claimIfNone, engage, isEngaged, release } from './gridFocus';
 
@@ -14,18 +17,19 @@ export interface ComicItem {
   title: string;
   subtitle: string;
   badge?: string | null;
-  image?: string | null;
+  cover: CoverSource;
   description: string;
   tags: string[];
   actions: ComicAction[];
-  shape?: 'big' | 'wide' | 'tall' | 'small';
+  shape: TileShape;
 }
 
-const SHAPES = ['big', 'wide', 'small', 'tall', 'small', 'wide', 'small', 'tall', 'small'] as const;
 const TILT = ['-1.4deg', '1deg', '-0.6deg', '0.8deg', '-1deg', '0.5deg'];
 const COLUMNS = 3;
+// The grid is capped at 1100px, so these are the widest a tile ever renders.
+const SIZES: Record<TileShape, string> = { big: '730px', wide: '730px', tall: '360px', small: '360px' };
 
-export default function ComicGrid({ items }: { items: ComicItem[] }) {
+export default function ComicGrid({ items, label }: { items: ComicItem[]; label: string }) {
   // Keyboard focus only — hover expansion is handled natively by CSS :hover,
   // so it collapses the moment the pointer leaves.
   const [focused, setFocused] = useState<number | null>(null);
@@ -81,72 +85,67 @@ export default function ComicGrid({ items }: { items: ComicItem[] }) {
     <div
       className={styles.grid}
       role="grid"
-      aria-label="Cards"
+      aria-label={label}
       onMouseEnter={() => engage(idRef.current)}
     >
-      {items.map((item, i) => {
-        const shape = item.shape ?? SHAPES[i % SHAPES.length];
-        return (
-          <div
-            key={item.title}
-            ref={(el) => { tileRefs.current[i] = el; }}
-            className={`${styles.tile} ${styles[shape]} ${focused === i ? styles.focused : ''}`}
-            style={{ ['--tilt' as string]: TILT[i % TILT.length] }}
-            role="gridcell"
-            tabIndex={i === (focused ?? 0) ? 0 : -1}
-            aria-label={`${item.title}. ${item.subtitle}.`}
-            onMouseEnter={() => engage(idRef.current)}
-            onFocus={() => { engage(idRef.current); setFocused(i); }}
-            onClick={() => {
-              const first = item.actions[0];
-              if (first) window.open(first.href, '_blank', 'noopener,noreferrer');
-            }}
-          >
-            <div className={styles.panelInk} aria-hidden="true" />
+      {items.map((item, i) => (
+        <div
+          key={item.title}
+          ref={(el) => { tileRefs.current[i] = el; }}
+          className={`${styles.tile} ${styles[item.shape]} ${focused === i ? styles.focused : ''}`}
+          style={{ ['--tilt' as string]: TILT[i % TILT.length] }}
+          role="gridcell"
+          tabIndex={i === (focused ?? 0) ? 0 : -1}
+          aria-label={`${item.title}. ${item.subtitle}.`}
+          onMouseEnter={() => engage(idRef.current)}
+          onFocus={() => { engage(idRef.current); setFocused(i); }}
+          onClick={() => {
+            const first = item.actions[0];
+            if (first) window.open(first.href, '_blank', 'noopener,noreferrer');
+          }}
+        >
+          <div className={styles.panelInk} aria-hidden="true" />
 
-            <div className={styles.media}>
-              {item.image ? (
-                <img src={item.image} alt={item.title} loading="lazy" draggable={false} />
-              ) : (
-                <div className={styles.mediaFallback}>{item.title.charAt(0)}</div>
-              )}
-              <div className={styles.halftone} aria-hidden="true" />
-            </div>
+          <div className={styles.media}>
+            <Cover cover={item.cover} alt={item.title} sizes={SIZES[item.shape]} />
+            <div className={styles.halftone} aria-hidden="true" />
+          </div>
 
-            {item.badge && <span className={styles.badge}>{item.badge}</span>}
+          {item.badge && <span className={styles.badge}>{item.badge}</span>}
 
-            <div className={styles.label}>
-              <span className={styles.role}>{item.subtitle}</span>
-              <h3 className={styles.title}>{item.title}</h3>
-            </div>
+          <div className={styles.label}>
+            <span className={styles.role}>{item.subtitle}</span>
+            <h3 className={styles.title}>{item.title}</h3>
+          </div>
 
-            <div className={styles.expand}>
-              <p className={styles.desc}>{item.description}</p>
+          <div className={styles.expand}>
+            <p className={styles.desc}>{item.description}</p>
+            {item.tags.length > 0 && (
               <div className={styles.tags}>
                 {item.tags.slice(0, 5).map((t) => (
                   <span key={t} className={styles.tag}>{t}</span>
                 ))}
               </div>
-              {item.actions.length > 0 && (
-                <div className={styles.actions}>
-                  {item.actions.map((a) => (
-                    <a
-                      key={a.key}
-                      className={styles.action}
-                      href={a.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      <kbd>{a.key}</kbd> {a.label}
-                    </a>
-                  ))}
-                </div>
-              )}
-            </div>
+            )}
+            {item.actions.length > 0 && (
+              <div className={styles.actions}>
+                {item.actions.map((a) => (
+                  <a
+                    key={a.key}
+                    className={styles.action}
+                    href={a.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <kbd>{a.key}</kbd> {a.label}
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
-        );
-      })}
+        </div>
+      ))}
     </div>
   );
 }

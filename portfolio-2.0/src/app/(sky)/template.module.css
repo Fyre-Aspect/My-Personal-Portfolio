@@ -1,0 +1,13 @@
+/* Only opacity: a transform here would turn this into the containing block for
+   anything fixed inside the page. */
+.page {
+  animation: pageIn 0.45s ease-out;
+}
+
+@keyframes pageIn {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page { animation: none; }
+}

@@ -1,20 +1,20 @@
-'use client';
-
-import type { AchievementItem } from '../../data/achievements';
-import ComicGrid, { type ComicItem } from '../comic/ComicGrid';
+import type { AchievementCategory, AchievementItem } from '../../data/achievements';
+import type { ComicItem } from '../comic/ComicGrid';
+import ItemGrid from '../ItemGrid';
 
 function toItem(a: AchievementItem): ComicItem {
   return {
     title: a.title,
     subtitle: a.date,
     badge: a.growthAspect,
-    image: a.image ?? null,
+    cover: a,
     description: a.description,
-    tags: [a.growthAspect, a.date],
+    tags: [],
     actions: a.link ? [{ key: 'E', label: a.linkLabel || 'View', href: a.link }] : [],
+    shape: a.shape,
   };
 }
 
-export default function AchievementGrid({ items }: { items: AchievementItem[] }) {
-  return <ComicGrid items={items.map(toItem)} />;
+export default function AchievementGrid({ category }: { category: AchievementCategory }) {
+  return <ItemGrid items={category.items.map(toItem)} label={category.category} />;
 }

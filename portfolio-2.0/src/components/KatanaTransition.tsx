@@ -1,27 +1,36 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { usePathname } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import styles from './KatanaTransition.module.css'
 
 type Status = 'idle' | 'cover' | 'reveal'
 
+// Match the panel animations in the stylesheet.
+const COVER_MS = 430
+const REVEAL_MS = 640
+// If a route never commits, open the panels again instead of trapping the visitor.
+const MAX_COVER_MS = 9000
+
+/** Which 3D backdrop a page sits on. Home and Experiences each have their own;
+    every other page shares the (sky) layout's. */
+function sceneOf(pathname: string) {
+  return pathname === '/' || pathname === '/activities' ? pathname : 'sky'
+}
+
 /**
  * A page-transition interstitial: vibrant dusk panels close over the screen, a
  * gyroscopic energy core spins up (rings orbiting a pulsing orb) while the next
- * page loads, then the panels part along a diagonal to reveal it.
+ * page loads, then the panels part along a diagonal to reveal it. The route only
+ * changes once the panels are shut, so the swap is never visible. It plays when
+ * the 3D backdrop changes; pages on the same sky just fade between each other.
  */
 export default function KatanaTransition({ children }: { children: React.ReactNode }) {
   const [status, setStatus] = useState<Status>('idle')
   const statusRef = useRef<Status>('idle')
-  const isTest = useRef(false)
-  const coverStart = useRef(0)
   const timers = useRef<number[]>([])
   const pathname = usePathname()
-
-  // One full unsheathe-and-resheathe cycle; we hold the cover at least this long
-  // so the draw always reads even when the next page loads instantly.
-  const MIN_COVER = 2200
+  const router = useRouter()
 
   statusRef.current = status
 
@@ -37,19 +46,16 @@ export default function KatanaTransition({ children }: { children: React.ReactNo
 
   const toReveal = useCallback(() => {
     setStatus('reveal')
-    after(680, () => setStatus('idle'))
+    after(REVEAL_MS, () => setStatus('idle'))
   }, [after])
 
-  const cover = useCallback(
-    (test: boolean) => {
+  const coverThen = useCallback(
+    (navigate: () => void) => {
       if (statusRef.current !== 'idle') return
       clearTimers()
-      isTest.current = test
-      coverStart.current = performance.now()
       setStatus('cover')
-      // Test: show a full draw + sheathe, then reveal. Real nav: loop until the
-      // route commits (handled below), with a long safety cap so it can't hang.
-      after(test ? 2700 : 9000, toReveal)
+      after(COVER_MS, navigate)
+      after(MAX_COVER_MS, toReveal)
     },
     [after, clearTimers, toReveal]
   )
@@ -62,16 +68,14 @@ export default function KatanaTransition({ children }: { children: React.ReactNo
       firstRender.current = false
       return
     }
-    if (statusRef.current === 'cover' && !isTest.current) {
+    if (statusRef.current === 'cover') {
       clearTimers()
-      // Let the current draw/sheathe cycle finish before revealing.
-      const elapsed = performance.now() - coverStart.current
-      after(Math.max(MIN_COVER - elapsed, 160), toReveal)
+      toReveal()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname])
 
-  // Intercept internal link clicks so the slash starts the instant you navigate.
+  // Intercept internal link clicks that lead to a different backdrop.
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0) return
@@ -83,12 +87,15 @@ export default function KatanaTransition({ children }: { children: React.ReactNo
       if (!href || target === '_blank' || anchor.hasAttribute('download')) return
       if (!href.startsWith('/') || href.startsWith('//')) return
       const url = new URL(href, window.location.href)
-      if (url.pathname === window.location.pathname) return // same page / hash
-      cover(false)
+      // Same page, a hash, or another page over the same sky.
+      if (sceneOf(url.pathname) === sceneOf(window.location.pathname)) return
+      // Next's <Link> stands down for prevented clicks but still runs its onClick.
+      e.preventDefault()
+      coverThen(() => router.push(href))
     }
     document.addEventListener('click', onClick, true)
     return () => document.removeEventListener('click', onClick, true)
-  }, [cover])
+  }, [coverThen, router])
 
   useEffect(() => () => clearTimers(), [clearTimers])
 

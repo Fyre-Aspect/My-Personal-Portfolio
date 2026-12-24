@@ -1,15 +1,22 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import SceneBoundary from '../SceneBoundary';
 import styles from './SkyWorld.module.css';
 
-/* WebGL is browser-only, so the scene is loaded client-side with a day-to-dusk
-   gradient fallback painted in its place until the chunk + GLBs arrive. */
+const fallback = <div className={styles.fallback} aria-hidden="true" />;
+
+/* WebGL is browser-only, so the scene is loaded client-side with a gradient
+   sampled from its opening frame painted in its place until it arrives. */
 const SkyWorld = dynamic(() => import('./SkyWorld'), {
   ssr: false,
-  loading: () => <div className={styles.fallback} aria-hidden="true" />,
+  loading: () => fallback,
 });
 
 export default function SkyWorldMount() {
-  return <SkyWorld />;
+  return (
+    <SceneBoundary fallback={fallback}>
+      <SkyWorld />
+    </SceneBoundary>
+  );
 }
