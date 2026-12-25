@@ -29,7 +29,7 @@ const FEATURED_PROJECTS: Feature[] = [
     index: 'Project 02',
     title: 'Salvo',
     line: 'A drone that spots someone in distress in the water, drops a flotation device and alerts the nearest lifeguard. Backed by a $1,000 grant, prototype in progress.',
-    mark: 'Salvo',
+    image: '/Salvo Drone.jpg',
     href: 'https://github.com/Fyre-Aspect/SALVO',
     external: true,
   },
@@ -54,7 +54,7 @@ const FEATURED_EXPERIENCES: Feature[] = [
     index: 'Experience 02',
     title: 'Device Intern, GAE',
     line: 'Designing a Raspberry Pi data acquisition device from end to end: sensors, wiring, enclosure and software, with every version checked in MATLAB.',
-    mark: 'GAE',
+    image: '/Raspberry Pi.jpg',
     href: '/activities',
   },
   {

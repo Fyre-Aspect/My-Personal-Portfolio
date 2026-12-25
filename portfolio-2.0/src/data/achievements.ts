@@ -55,7 +55,7 @@ export const achievements: AchievementCategory[] = [
         description:
           'Funding for our drone water rescue prototype, approved in September 2026.',
         date: '2026',
-        mark: '$1,000',
+        image: '/Salvo Life Ring.jpg',
         growthAspect: 'Grant',
         shape: 'small',
       },

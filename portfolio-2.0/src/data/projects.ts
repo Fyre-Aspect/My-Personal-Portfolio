@@ -37,7 +37,7 @@ export const projects: Project[] = [
     technologies: ["Python", "YOLO", "OpenCV", "FastAPI", "ESP32", "Next.js", "Firebase"],
     liveUrl: null,
     githubUrl: "https://github.com/Fyre-Aspect/SALVO",
-    mark: "Salvo",
+    image: "/Salvo Drone.jpg",
     status: "Youth Creativity Fund Grant",
     size: "tall",
   },
