@@ -46,8 +46,8 @@ const FEATURED_EXPERIENCES: Feature[] = [
   {
     index: 'Experience 01',
     title: 'FIRST Tech Challenge',
-    line: 'Building a competition robot with a rookie team for the 2026 to 2027 BIOBUZZ season. So far that means turret ideas in CAD and the bearings that let it rotate.',
-    mark: 'FTC',
+    line: 'Our rookie team won the Innovate Award at the Waterloo Qualifier. I worked on turret ideas in CAD and the bearings that let it rotate.',
+    image: '/FTC Robot.jpg',
     href: '/activities',
   },
   {

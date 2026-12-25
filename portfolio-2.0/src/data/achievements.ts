@@ -33,13 +33,22 @@ export const achievements: AchievementCategory[] = [
         shape: 'big',
       },
       {
+        title: 'FIRST Tech Challenge, Innovate Award',
+        description:
+          'Won by our rookie team, 37081, at the 2026 to 2027 Waterloo Qualifier. The award goes to a robot with a creative, original design that works reliably. I worked on turret ideas in CAD and the bearings that let it rotate.',
+        date: '2026',
+        image: '/FTC Robot.jpg',
+        growthAspect: 'Innovate Award',
+        shape: 'tall',
+      },
+      {
         title: 'MechMania, 1st of 12 Teams',
         description:
           'Went undefeated through a full ladder tournament with an automated puck-shooting robot. Led the conveyor belt concept and the wireless controller build.',
         date: '2026',
         image: '/Mechmania.jpg',
         growthAspect: '1st Place',
-        shape: 'tall',
+        shape: 'wide',
       },
       {
         title: 'Salvo, $1,000 Youth Creativity Fund Grant',
@@ -60,15 +69,6 @@ export const achievements: AchievementCategory[] = [
         shape: 'small',
       },
       {
-        title: 'Hack Canada, Top 7 Overall',
-        description:
-          'Built Waypoint, an AI case memory tool for social workers, over one weekend. Placed in the general track.',
-        date: '2026',
-        image: '/Waypoint.png',
-        growthAspect: 'Top 7',
-        shape: 'small',
-      },
-      {
         title: 'NeoDev League Hackathon, 3rd Place',
         description:
           'Built Shurplus, a food rescue logistics app that connects donors, volunteers and food banks, with AI agents handling inventory and routing.',
@@ -78,13 +78,22 @@ export const achievements: AchievementCategory[] = [
         shape: 'wide',
       },
       {
+        title: 'Hack Canada, Top 7 Overall',
+        description:
+          'Built Waypoint, an AI case memory tool for social workers, over one weekend. Placed in the general track.',
+        date: '2026',
+        image: '/Waypoint.png',
+        growthAspect: 'Top 7',
+        shape: 'small',
+      },
+      {
         title: 'Hack the Valley IX, Lyra AI Study Bot',
         description:
           'Built a Discord study bot with voice recognition in 36 hours.',
         date: '2025',
         image: '/Lyra Bot.jpg',
         growthAspect: 'Hackathon',
-        shape: 'small',
+        shape: 'wide',
         link: 'https://www.linkedin.com/feed/update/urn:li:activity:7381078715910479872',
         linkLabel: 'LinkedIn',
       },
