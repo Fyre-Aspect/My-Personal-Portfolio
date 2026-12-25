@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
+import Image from 'next/image';
 import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import styles from './CloudHero.module.css';
 
@@ -28,7 +29,7 @@ export default function CloudHero() {
           style={{ y: contentY, scale: contentScale, opacity: contentOpacity, filter: contentBlur }}
         >
           <div className={styles.photoRing}>
-            <img src="/Aamir%20Pic.jpg" alt="Aamir Tinwala" className={styles.photo} />
+            <Image src="/Aamir Pic.jpg" alt="Aamir Tinwala" width={160} height={160} priority className={styles.photo} />
           </div>
 
           <div className={styles.statusBadge}>
@@ -37,7 +38,7 @@ export default function CloudHero() {
           </div>
 
           <h1 className={styles.name}>Aamir Tinwala</h1>
-          <p className={styles.role}>IB Student &nbsp;&middot;&nbsp; Part-time Available</p>
+          <p className={styles.role}>Grade 12 IB Student &nbsp;&middot;&nbsp; Part-time Available</p>
 
           <div className={styles.scrollCue}>
             <span>Scroll to take off</span>

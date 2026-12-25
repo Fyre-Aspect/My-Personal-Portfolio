@@ -207,10 +207,10 @@
 }
 
 .brand {
-  font-family: 'IBM Plex Mono', var(--font-mono, monospace);
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: 0.4px;
+  font-family: var(--font-display, 'Fredoka'), 'Poppins', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.2px;
   color: #fff;
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
 }
@@ -495,10 +495,6 @@
   backdrop-filter: blur(1px);
 }
 
-@media (max-width: 480px) {
-  .panel { width: min(300px, 92vw); }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .rail { transition: opacity 0.2s ease; transform: translateY(-50%); }
   .rail.open { transform: translateY(-50%); opacity: 0; }
@@ -511,4 +507,31 @@
     transform: none;
     animation: none;
   }
+}
+
+/* Phones: a side rail would sit on top of the cards, so it shrinks to a round
+   button in the top corner and the panel drops down from there. Declared last so
+   the vertical centring above (and in the reduced-motion block) doesn't win. */
+@media (max-width: 768px), (pointer: coarse) and (max-height: 500px) {
+  .rail,
+  .rail:hover {
+    top: calc(0.9rem + env(safe-area-inset-top));
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    transform: none;
+  }
+  .rail.open { transform: scale(0.8); }
+  .railLabel { display: none; }
+
+  .panel {
+    top: calc(0.9rem + env(safe-area-inset-top));
+    width: min(300px, calc(100vw - 1.8rem));
+    transform: translateY(-10px) scale(0.95);
+    transform-origin: top right;
+    /* It opens over the page title here, so the glass needs more body. */
+    background: rgba(10, 14, 30, 0.82);
+  }
+  .panel.open { transform: none; }
+  .panel.chatting { width: min(340px, calc(100vw - 1.8rem)); }
 }

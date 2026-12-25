@@ -1,14 +1,14 @@
 /* Fixed full-viewport WebGL backdrop for the Experiences page: a scroll-driven
    climb up a glass skyscraper, set in the same warm sunset sky as the rest of
    the site. Sits behind page content (z-index 0); the timeline lives at
-   z-index 1. The gradient matches the content-page SkyBackdrop fallback so
+   z-index 1. The gradient is sampled from the scene's opening frame so
    there's no mismatched flash before the GLBs load. */
 .canvasWrap {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: linear-gradient(180deg, #6f7fb0 0%, #c98f86 45%, #ffb06a 78%, #ffd9a0 100%);
+  background: linear-gradient(180deg, #8d8dab 0%, #9e8794 20%, #ba897f 40%, #d5a78c 60%, #d7af91 80%, #d4c6bb 100%);
 }
 
 .canvasWrap canvas {
@@ -41,5 +41,5 @@
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: linear-gradient(180deg, #6f7fb0 0%, #c98f86 45%, #ffb06a 78%, #ffd9a0 100%);
+  background: linear-gradient(180deg, #8d8dab 0%, #9e8794 20%, #ba897f 40%, #d5a78c 60%, #d7af91 80%, #d4c6bb 100%);
 }

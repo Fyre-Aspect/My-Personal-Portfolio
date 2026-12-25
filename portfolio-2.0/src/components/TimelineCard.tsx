@@ -51,7 +51,7 @@ export function TimelineCard({ entry, index }: { entry: TimelineEntry; index: nu
         <h3 className={styles.title}>{entry.title}</h3>
         <p className={styles.org}>{entry.org}</p>
 
-        <p className={styles.hoverDesc}>{entry.description}</p>
+        <p className={styles.desc}>{entry.description}</p>
 
         <div className={styles.tagsList}>
           {entry.tags.map(tag => (

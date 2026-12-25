@@ -3,76 +3,71 @@
 import { useRef } from 'react';
 import Link from 'next/link';
 import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
+import type { CoverSource } from '../../data/cover';
+import Cover from '../Cover';
 import styles from './HomeScroll.module.css';
 import CityFinale from './CityFinale';
 
-interface Feature {
+type Feature = CoverSource & {
   index: string;
   title: string;
   line: string;
-  image?: string;
-  mediaBg?: string;
-  mediaLabel?: string;
-  /** Render the image contained (with padding) rather than cropped — for logos. */
-  logo?: boolean;
   href: string;
   external?: boolean;
-}
+};
 
 const FEATURED_PROJECTS: Feature[] = [
   {
     index: 'Project 01',
-    title: 'STEAM ICAC 2026',
-    line: 'Saliency-aware H.265 codec that shrinks surveillance footage by 81%. Presented at the University of Toronto.',
+    title: 'Saliency-Aware Codec',
+    line: 'A video codec that shrinks surveillance footage by 81% without touching the parts that matter. 2nd in Computer Science at STEAM ICAC 2026, University of Toronto.',
     image: '/Medal.png',
     href: 'https://github.com/SaiAmartya/steam-icac-2026',
     external: true,
   },
   {
     index: 'Project 02',
-    title: 'MechMania Controller',
-    line: 'Built a wireless ESP32 controller from scratch - firmware, hardware, circuit - and went undefeated through a 12-team tournament.',
-    image: '/Mechmania.jpg',
-    href: '/projects',
+    title: 'Salvo',
+    line: 'A drone that spots someone in distress in the water, drops a flotation device and alerts the nearest lifeguard. Backed by a $1,000 grant, prototype in progress.',
+    image: '/Salvo Drone.jpg',
+    href: 'https://github.com/Fyre-Aspect/SALVO',
+    external: true,
   },
   {
     index: 'Project 03',
-    title: 'Waypoint',
-    line: 'AI case-memory for social workers. Voice memos become structured notes, RAG isolates each client thread. Top 7 at HackCanada.',
-    image: 'https://raw.githubusercontent.com/waypoint9404-ops/hackcanada/main/public/waypoint_pwa_icon_1772889865943.png',
-    href: 'https://waypoint-taupe.vercel.app',
-    external: true,
+    title: 'MechMania Controller',
+    line: 'Wrote the wireless ESP32 firmware and led the handheld controller build. Our robot went undefeated through a 12-team tournament.',
+    image: '/Mechmania.jpg',
+    href: '/projects',
   },
 ];
 
 const FEATURED_EXPERIENCES: Feature[] = [
   {
     index: 'Experience 01',
-    title: 'UWaterloo Geothermal Lab',
-    line: 'Research assistant at the University of Waterloo geothermal lab — soil heat-conduction testing that ties straight into my thermodynamics studies.',
-    image: '/UW Pic 1.jpg',
+    title: 'FIRST Tech Challenge',
+    line: 'Our rookie team won the Innovate Award at the Waterloo Qualifier. I worked on turret ideas in CAD and the bearings that let it rotate.',
+    image: '/FTC Robot.jpg',
     href: '/activities',
   },
   {
     index: 'Experience 02',
-    title: 'Tidal Tasks — Co-Founder',
-    line: 'Co-founded an AI task-management startup. Led the mobile rework, shipped features, and ran the social channels.',
-    image: '/Tidal Tasks.png',
+    title: 'Device Intern, GAE',
+    line: 'Designing a Raspberry Pi data acquisition device from end to end: sensors, wiring, enclosure and software, with every version checked in MATLAB.',
+    image: '/Raspberry Pi.jpg',
     href: '/activities',
   },
   {
     index: 'Experience 03',
-    title: 'Global Heart Sync — Advisor',
-    line: 'Volunteer advisor reshaping how the platform structures its app to draw in and retain a younger audience.',
-    image: '/Global Heart Sync.png',
-    mediaBg: 'linear-gradient(135deg, #f6fbff 0%, #e6f1ff 100%)',
-    logo: true,
+    title: 'UWaterloo Geotechnical Lab',
+    line: 'Spent 120 hours prepping and testing soil samples for a study on clay barriers, running heat conduction and stress-strain tests.',
+    image: '/UW Pic 1.jpg',
     href: '/activities',
   },
 ];
 
 /* Drives a scroll-linked 3D entrance: the element flies up out of depth and
-   settles flat as it reaches the middle of the viewport — the same "coming
+   settles flat as it reaches the middle of the viewport, the same "coming
    toward you" language as the cloud dive, so the page reads as one descent. */
 function useDepthEntrance(amount = 1) {
   const ref = useRef<HTMLDivElement>(null);
@@ -106,18 +101,8 @@ function FeatureRow({ f, i }: { f: Feature; i: number }) {
   return (
     <div ref={ref} className={styles.featureStage}>
       <motion.div className={`${styles.feature} ${flip ? styles.flip : ''}`} style={style}>
-        <div
-          className={`${styles.featureMedia} ${f.logo ? styles.logoMedia : ''}`}
-          style={f.mediaBg ? { background: f.mediaBg } : undefined}
-        >
-          {f.image && <img src={f.image} alt={f.title} loading="lazy" />}
-          {!f.image && f.mediaLabel && (
-            <div className={styles.mediaOverlay}>
-              {f.mediaLabel.split('·').map((s, idx) => (
-                <span key={idx}>{s.trim()}</span>
-              ))}
-            </div>
-          )}
+        <div className={styles.featureMedia}>
+          <Cover cover={f} alt={f.title} sizes="(max-width: 760px) 92vw, 480px" />
         </div>
         <div className={styles.featureText}>
           <span className={styles.kicker}>{f.index}</span>
@@ -125,11 +110,11 @@ function FeatureRow({ f, i }: { f: Feature; i: number }) {
           <p className={styles.featureLine}>{f.line}</p>
           <Link
             href={f.href}
-            className={styles.openLink}
+            className={`glassBtn accent ${styles.openLink}`}
             target={f.external ? '_blank' : undefined}
             rel={f.external ? 'noopener noreferrer' : undefined}
           >
-            Open
+            {f.external ? 'See the code' : 'Read more'}
           </Link>
         </div>
       </motion.div>

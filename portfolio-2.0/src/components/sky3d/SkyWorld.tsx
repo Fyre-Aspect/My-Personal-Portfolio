@@ -7,7 +7,7 @@ import * as THREE from 'three';
 import styles from './SkyWorld.module.css';
 
 const SKY_URL = '/fantasy_sky_background.glb';
-const TOWER_URL = '/skyscraper.glb';
+const TOWER_URL = '/skyscraper_optimized.glb';
 
 useGLTF.preload(SKY_URL);
 useGLTF.preload(TOWER_URL);

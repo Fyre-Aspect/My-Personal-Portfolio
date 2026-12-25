@@ -1,16 +1,22 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import SceneBoundary from '../SceneBoundary';
 import styles from './SkyWorld.module.css';
 
+const fallback = <div className={styles.fallbackWarm} aria-hidden="true" />;
+
 /* WebGL is browser-only, so the content-page sky is loaded client-side with a
-   warm golden-hour gradient fallback painted in its place until the chunk + sky
-   GLB arrive. */
+   gradient sampled from the scene painted in its place until it arrives. */
 const SkyBackdrop = dynamic(() => import('./SkyBackdrop'), {
   ssr: false,
-  loading: () => <div className={styles.fallbackWarm} aria-hidden="true" />,
+  loading: () => fallback,
 });
 
 export default function SkyBackdropMount() {
-  return <SkyBackdrop />;
+  return (
+    <SceneBoundary fallback={fallback}>
+      <SkyBackdrop />
+    </SceneBoundary>
+  );
 }
